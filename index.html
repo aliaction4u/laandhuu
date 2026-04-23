@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>login</h2>
+
+    <form id="studentForm">
+      <input type="email" id="email" placeholder=" Email" required>
+
+      <input type="text" id="studentId" placeholder="password" required>
+
+      <button type ="submit">login</button>
+    </form>
+
+    <p id="message"></p>
+  </div>
+
+  <script type="module">
+
+
+
+
+
+
+
+
+
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBNE4L-V1UPtD3go1nMplzmNHBTg7Ey1UY",
+  authDomain: "h-data-6fb99.firebaseapp.com",
+  projectId: "h-data-6fb99",
+  storageBucket: "h-data-6fb99.firebasestorage.app",
+  messagingSenderId: "867319698238",
+  appId: "1:867319698238:web:8404e62cafb991ecd9926f",
+  measurementId: "G-DT4D8MZCL3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+
+
+
+
+
+
+
+
+
+
+
+const form = document.getElementById("studentForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const studentId = document.getElementById("studentId").value;
+
+  try {
+    await addDoc(collection(db, "students"), {
+      email: email,
+      studentId: studentId,
+      createdAt: new Date()
+    });
+
+    message.innerText = "Data Sent Successfully";
+
+    form.reset();
+
+  } catch (error) {
+    message.innerText = "Error Sending Data";
+    console.log(error);
+  }
+});
+
+
+
+
+  </script>
+
+</body>
+</html>
